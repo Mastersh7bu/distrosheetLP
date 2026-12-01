@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to Distribute Google Sheet Files (and Keep Every Copy Updated) — DistroSheet</title>
+    <meta
+      name="description"
+      content="Share a private Google Sheet copy once, then push formula, formatting, tab, and Apps Script updates from your master without making a new copy."
+    />
+    <meta name="theme-color" content="#53DF85" />
+    <link rel="icon" href="/distrologo1.png" type="image/png" />
+    <link rel="stylesheet" href="/styles.css?v=53" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="/distrologo1.png" alt="" width="32" height="32" />
+          </span>
+          <span class="brand-name">DistroSheet</span>
+        </a>
+
+        <button
+          class="menu-button"
+          type="button"
+          data-menu-button
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Open menu"
+        >
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10zm0 5.25a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75a.75.75 0 01-.75-.75z" clip-rule="evenodd" />
+          </svg>
+        </button>
+
+        <nav id="site-nav" class="nav" data-menu>
+          <a href="/#values">Values</a>
+          <a href="/#features">Features</a>
+          <a href="/#use-cases">Use cases</a>
+          <a href="/#blog">Blog</a>
+          <a href="#faq">FAQ</a>
+          <a class="nav-contact" href="/#contact">Contact support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="post">
+      <article class="wrap post-doc">
+        <h1>How to Distribute Google Sheet Files (and Keep Every Copy Updated)</h1>
+        <time datetime="2026-12-01">December 1, 2026</time>
+
+        <p>
+          When you share a Google Sheet with a team or clients, putting everyone in one file means they overwrite each other’s work—so you give each person their own private copy. The problem starts the moment you update your master sheet: everyone else is stuck on an old version unless you force them to start over on a brand-new copy.
+        </p>
+        <p>
+          DistroSheet lets you share individual copies once and push formula fixes, formatting changes, new tabs, and bound Apps Script updates straight to every copy from your master file—while leaving your recipients’ input cells, checkboxes, and personal tabs untouched.
+        </p>
+        <figure class="post-video">
+          <video controls autoplay muted playsinline preload="auto" width="1600" height="930">
+            <source src="/how-to-video.mp4" type="video/mp4" />
+          </video>
+          <figcaption>
+            Watch how DistroSheet pushes updates from a master Google Sheet to individual copies without overwriting user data or checkboxes. Turn the volume up <span class="speaker" aria-hidden="true">🔊</span> to hear it.
+          </figcaption>
+        </figure>
+        <p>
+          <a
+            class="store-badge"
+            href="https://chromewebstore.google.com/detail/distrosheet/jijepodjmgddcfimfdpkolocdmihcmnl"
+            target="_blank"
+            rel="noopener"
+          >
+            <img
+              src="/chrome-web-store-badge-large.png"
+              alt="Available in the Chrome Web Store"
+              width="248"
+              height="75"
+            />
+          </a>
+        </p>
+
+        <h2>Why <code>/copy</code> links and <code>IMPORTRANGE()</code> don’t solve this</h2>
+        <p>
+          Google Sheets has no built-in “patching” or version control for distributed files. If you’ve searched for a way to manage mass deployment of a Google Sheet, you’ve probably hit the same four workarounds—and the same walls:
+        </p>
+        <div class="post-scroll">
+          <table class="post-table">
+            <thead>
+              <tr>
+                <th scope="col">Native workaround</th>
+                <th scope="col">Why it breaks down</th>
+                <th scope="col">How DistroSheet handles it</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>/copy</code> URLs</th>
+                <td data-label="Why it breaks down">Forces every recipient to make a new copy and manually migrate their data every time you fix a formula or add a row.</td>
+                <td data-label="How DistroSheet handles it">Pushes updates directly into existing copies—no new copies or data migration required.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>IMPORTRANGE()</code></th>
+                <td data-label="Why it breaks down">Only pulls raw values (no formulas or formatting), slows down large workbooks, and causes checkbox misalignment when you insert new rows.</td>
+                <td data-label="How DistroSheet handles it">Syncs formulas, formatting, tabs, and data while keeping protected input columns and checkboxes aligned and intact.</td>
+              </tr>
+              <tr>
+                <th scope="row">Deleting &amp; re-sharing copies</th>
+                <td data-label="Why it breaks down">Manually editing a master file, deleting 10+ team copies, and re-sharing new ones is tedious and wipes out user history.</td>
+                <td data-label="How DistroSheet handles it">One-click Push Update updates every distributed copy simultaneously.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>gcloud</code> CLI / AppSheet</th>
+                <td data-label="Why it breaks down">Forces you to learn command-line deployment for Apps Script or rebuild your spreadsheet inside a separate low-code app.</td>
+                <td data-label="How DistroSheet handles it">Works natively inside Google Sheets—including bound Apps Script syncing—with zero CLI setup.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>How to push updates from a master Google Sheet in 3 steps</h2>
+        <ol>
+          <li>
+            <h3>Distribute individual copies once</h3>
+            <p>
+              Open your master sheet, launch the DistroSheet Chrome extension, and enter your recipients’ email addresses. DistroSheet creates and shares a private copy for each person while keeping every copy linked back to your master file.
+            </p>
+          </li>
+          <li>
+            <h3>Mark user-input cells and tabs</h3>
+            <p>
+              Paste the cell ranges where recipients enter their own numbers, notes, or checkboxes and click Add. If an entire tab is theirs to work in, check that tab—and leave your master tabs unchecked so they stay in sync. DistroSheet remembers these protected areas for every future update.
+            </p>
+          </li>
+          <li>
+            <h3>Edit your master and click “Push Update”</h3>
+            <p>
+              Whenever you fix a formula, update a price list, add a tab, or tweak your Apps Script code, edit your master sheet once and click Push Update. Send it to everyone or pick specific people—you can even close the window and get notified when it’s done.
+            </p>
+          </li>
+        </ol>
+
+        <h2>Built for real-world Google Sheets workflows</h2>
+        <h3>Team pricing calculators &amp; internal tools</h3>
+        <p>
+          Give every salesperson or team member their own private copy of a calculator so they aren’t colliding in one file, while pushing rate and formula updates from a single master file.
+        </p>
+        <h3>Interactive trackers &amp; checklists</h3>
+        <p>
+          Share templates with checkboxes or personal progress columns and push new rows or layout improvements without wiping or misaligning what users have already checked off.
+        </p>
+        <h3>Apps Script-powered dashboards &amp; calculators</h3>
+        <p>
+          Ship custom menu updates and bug fixes across every copied sheet without touching <code>gcloud</code> CLI or asking non-technical users to copy-paste code.
+        </p>
+        <h3>Paid &amp; free Google Sheets templates</h3>
+        <p>
+          Push v2 upgrades straight into your buyers’ or subscribers’ existing copies instead of emailing out another <code>/copy</code> link.
+        </p>
+
+        <div class="faq" id="faq">
+          <div class="section-head">
+            <p class="kicker">FAQ</p>
+            <h2>Frequently asked questions.</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary><h3>Will pushing an update overwrite my team’s data or checked boxes?</h3></summary>
+              <p>No. Any cell, range, or tab you mark as a user-input area is completely skipped during Push Update. Blank cells on your master sheet also won’t wipe text a recipient typed into an empty column.</p>
+            </details>
+            <details class="faq-item">
+              <summary><h3>Can I push Google Apps Script updates to copied sheets without <code>gcloud</code> CLI?</h3></summary>
+              <p>Yes. DistroSheet syncs bound Apps Script updates alongside your spreadsheet changes. Bug fixes and new features that stay within your script’s existing permissions roll out silently. (If a code update adds a brand-new OAuth scope, Google will prompt recipients to click “Authorize” once before running the updated script.)</p>
+            </details>
+            <details class="faq-item">
+              <summary><h3>What happens if a recipient adds their own tabs?</h3></summary>
+              <p>Recipient-created tabs are never touched or deleted. DistroSheet only updates matching master tabs and adds new tabs you create.</p>
+            </details>
+            <details class="faq-item">
+              <summary><h3>What if I push a mistake and need to roll back?</h3></summary>
+              <p>Because every copy lives natively in Google Drive, Google Sheets version history (File → Version history) automatically saves a restore point on every copy before and after each push.</p>
+            </details>
+          </div>
+        </div>
+
+        <h2>Share once. Update anytime.</h2>
+        <p>
+          Keep every recipient on the latest version of your Google Sheet—without anyone ever having to make a new copy.
+        </p>
+        <p>
+          <a
+            class="store-badge"
+            href="https://chromewebstore.google.com/detail/distrosheet/jijepodjmgddcfimfdpkolocdmihcmnl"
+            target="_blank"
+            rel="noopener"
+          >
+            <img
+              src="/chrome-web-store-badge-large.png"
+              alt="Available in the Chrome Web Store"
+              width="248"
+              height="75"
+            />
+          </a>
+        </p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>DistroSheet · A Chrome extension for Google Sheets</p>
+        <div class="footer-links">
+          <a href="/how-we-send">How we send files</a>
+          <a href="/privacy">Privacy</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/main.js?v=25"></script>
+  </body>
+</html>

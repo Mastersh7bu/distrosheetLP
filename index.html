@@ -16,7 +16,7 @@
       content="Improve the sheet. DistroSheet delivers it to each recipient and updates their files when yours changes."
     />
     <meta property="og:type" content="website" />
-    <link rel="stylesheet" href="/styles.css?v=45" />
+    <link rel="stylesheet" href="/styles.css?v=53" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -48,6 +48,7 @@
           <a href="#features">Features</a>
           <a href="#use-cases">Use cases</a>
           <a href="#blog">Blog</a>
+          <a href="#faq">FAQ</a>
           <a class="nav-contact" href="#contact">Contact support</a>
         </nav>
       </div>
@@ -500,6 +501,14 @@
             </p>
           </div>
           <div class="posts">
+            <a class="post-card" href="/blog/how-to-distribute-google-sheet-files/">
+              <time datetime="2026-12-01">December 1, 2026</time>
+              <h3>How to Distribute Google Sheet Files (and Keep Every Copy Updated)</h3>
+              <p>
+                Share a private copy once, then push formula, formatting, tab,
+                and Apps Script updates without starting everyone over.
+              </p>
+            </a>
             <a class="post-card" href="/blog/rebuild-internal-apps-in-google-sheets/">
               <time datetime="2026-11-27">November 27, 2026</time>
               <h3>You Can Now Rebuild Internal Apps in Google Sheets With AI. What about distribution?</h3>
@@ -508,6 +517,33 @@
                 the usual way broke as soon as he needed to update it.
               </p>
             </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section faq" id="faq">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">FAQ</p>
+            <h2>Frequently asked questions.</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary><h3>Will pushing an update overwrite my team’s data or checked boxes?</h3></summary>
+              <p>No. Any cell, range, or tab you mark as a user-input area is completely skipped during Push Update. Blank cells on your master sheet also won’t wipe text a recipient typed into an empty column.</p>
+            </details>
+            <details class="faq-item">
+              <summary><h3>Can I push Google Apps Script updates to copied sheets without <code>gcloud</code> CLI?</h3></summary>
+              <p>Yes. DistroSheet syncs bound Apps Script updates alongside your spreadsheet changes. Bug fixes and new features that stay within your script’s existing permissions roll out silently. (If a code update adds a brand-new OAuth scope, Google will prompt recipients to click “Authorize” once before running the updated script.)</p>
+            </details>
+            <details class="faq-item">
+              <summary><h3>What happens if a recipient adds their own tabs?</h3></summary>
+              <p>Recipient-created tabs are never touched or deleted. DistroSheet only updates matching master tabs and adds new tabs you create.</p>
+            </details>
+            <details class="faq-item">
+              <summary><h3>What if I push a mistake and need to roll back?</h3></summary>
+              <p>Because every copy lives natively in Google Drive, Google Sheets version history (File → Version history) automatically saves a restore point on every copy before and after each push.</p>
+            </details>
           </div>
         </div>
       </section>
