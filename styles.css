@@ -707,6 +707,7 @@ h1 {
 }
 
 .store-notes {
+  max-width: 36rem;
   margin: 16px 0 0;
   color: var(--muted);
   font-size: 15px;
@@ -715,6 +716,85 @@ h1 {
 
 .store-notes span {
   display: block;
+}
+
+.store-notes .free-until {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--text);
+  font-weight: 650;
+}
+
+.store-notes time {
+  padding: 2px 9px;
+  border: 1px solid var(--green-line);
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--on-accent);
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.access-video {
+  max-width: 720px;
+  margin: 32px 0 0;
+}
+
+.access-video video {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #202124;
+}
+
+.access-video figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+}
+
+.access-video .speaker {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0;
+  vertical-align: -2px;
+}
+
+.access-guide {
+  max-width: 720px;
+  margin: 16px 0 0;
+}
+
+.access-guide a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.012em;
+  text-decoration: none;
+}
+
+.access-guide a:hover {
+  color: var(--green-deep);
+}
+
+.access-guide svg {
+  flex-shrink: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.access-guide a:hover svg {
+  transform: translateX(4px);
 }
 
 .access-form {

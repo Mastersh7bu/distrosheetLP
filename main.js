@@ -354,6 +354,41 @@ if (pager) {
   arm();
 }
 
+const freeThrough = document.querySelector("[data-free-through]");
+
+if (freeThrough) {
+  const now = new Date();
+  const end = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+  freeThrough.dateTime = [
+    end.getFullYear(),
+    String(end.getMonth() + 1).padStart(2, "0"),
+    String(end.getDate()).padStart(2, "0"),
+  ].join("-");
+  freeThrough.textContent = end.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+const scrollVideo = document.querySelector("[data-scroll-video]");
+
+if (scrollVideo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const playWhenVisible = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          scrollVideo.play().catch(() => {});
+        } else {
+          scrollVideo.pause();
+        }
+      });
+    },
+    { threshold: 0.42 },
+  );
+  playWhenVisible.observe(scrollVideo);
+}
+
 const mock = document.querySelector("[data-mock]");
 
 if (mock) {
